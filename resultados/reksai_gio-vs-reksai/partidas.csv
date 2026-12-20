@@ -1,3 +1,0 @@
-deck_p1,deck_p2,vitorias_p1,vitorias_p2,empates,turnos_medios,agente
-reksai,reksai_gio,25,25,0,13.0,mcts:sims=20
-reksai_gio,reksai,25,25,0,13.0,mcts:sims=20

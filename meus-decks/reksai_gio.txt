@@ -1,32 +1,53 @@
+# Deck Rek'Sai do Gio.
+# Linhas com "#" são observações e a engine as ignora.
+# As cartas logo abaixo de uma observação "DEDUZIDO" ou "AJUSTADO" não estavam na lista
+# que o Gio mandou: o Claude escolheu para o deck ficar legal (39 cartas + campeã,
+# 12 runas, 3 campos de batalha). As demais são exatamente as da lista do Gio.
+# Nomes corrigidos: "Cull the Week" -> Cull the Weak, "order run" -> Order Rune.
+
 Legend:
+# DEDUZIDO: a lista não tinha lenda. Esta é a única lenda da Rek'Sai.
 1 Rek'Sai, Void Burrower
 
 Champion:
+# DEDUZIDO: a lista dizia só "Rek'Sai". Existem duas: Breacher (Fury, custo 3)
+# e Swarm Queen (Order, custo 5). Escolhi a Breacher, a mesma do deck pronto da engine.
 1 Rek'Sai, Breacher
 
 MainDeck:
-3 Noxian Emissary
+2 Noxian Emissary
 3 Honest Broker
 2 Escaped Grayback
 2 Faithful Manufactor
 3 Void Rush
 3 Inferna
-3 Blood Rush
+2 Blood Rush
 2 Mischievous Marai
 2 Hextech Ray
 2 Cull the Weak
-3 Cleave
-3 Piercing Light
-3 Noxus Hopeful
+2 Cleave
+2 Piercing Light
+2 Noxus Hopeful
 1 Undertitan
 3 Carrion Dredger
+# DEDUZIDO: a lista tinha 33 cartas. Estas 5 vieram do inventário do Gio.
+# A Bilgewater Tracker do inventário ficou de fora: é Body, e o deck é Fury/Order.
+1 Noxian Emissary
+1 Blood Rush
+1 Piercing Light
+1 Cleave
 1 Shadow Fiend
+# DEDUZIDO: provisória, só para fechar 39. Trocar pela carta que o Gio tiver.
+1 Noxus Hopeful
 
 Battlefields:
 1 Rockfall Path
+# DEDUZIDO: a lista tinha um campo de batalha e são precisos 3.
+# Estes dois vêm do deck pronto da Rek'Sai na engine.
 1 Void Gate
 1 Forbidding Waste
 
 Runes:
+# AJUSTADO: a lista tinha 7 Fury + 6 Order = 13, mas são 12. Tirei uma Order Rune.
 7 Fury Rune
 5 Order Rune
