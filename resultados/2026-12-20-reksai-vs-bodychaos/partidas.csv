@@ -1,0 +1,7 @@
+deck_p1,deck_p2,vitorias_p1,vitorias_p2,empates,turnos_medios,agente
+khazix,reksai_gio,2,3,0,13.0,mcts:sims=20
+missfortune,reksai_gio,4,1,0,12.0,mcts:sims=20
+reksai_gio,khazix,1,4,0,11.0,mcts:sims=20
+reksai_gio,missfortune,4,1,0,11.0,mcts:sims=20
+reksai_gio,sivir,2,3,0,12.0,mcts:sims=20
+sivir,reksai_gio,2,3,0,12.0,mcts:sims=20
