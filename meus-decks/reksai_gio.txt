@@ -1,0 +1,32 @@
+Legend:
+1 Rek'Sai, Void Burrower
+
+Champion:
+1 Rek'Sai, Breacher
+
+MainDeck:
+3 Noxian Emissary
+3 Honest Broker
+2 Escaped Grayback
+2 Faithful Manufactor
+3 Void Rush
+3 Inferna
+3 Blood Rush
+2 Mischievous Marai
+2 Hextech Ray
+2 Cull the Weak
+3 Cleave
+3 Piercing Light
+3 Noxus Hopeful
+1 Undertitan
+3 Carrion Dredger
+1 Shadow Fiend
+
+Battlefields:
+1 Rockfall Path
+1 Void Gate
+1 Forbidding Waste
+
+Runes:
+7 Fury Rune
+5 Order Rune

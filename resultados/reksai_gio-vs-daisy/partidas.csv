@@ -1,0 +1,3 @@
+deck_p1,deck_p2,vitorias_p1,vitorias_p2,empates,turnos_medios,agente
+daisy,reksai_gio,48,2,0,11.0,mcts:sims=20
+reksai_gio,daisy,5,45,0,12.0,mcts:sims=20
