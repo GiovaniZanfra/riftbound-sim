@@ -8,11 +8,11 @@ COMMIT="$(tr -d '[:space:]' < ALPHARUNE_COMMIT)"
 DIR=vendor/alpharune
 
 if command -v apt-get >/dev/null 2>&1; then
-  if ! dpkg -s libboost-all-dev nlohmann-json3-dev cmake ninja-build g++ git >/dev/null 2>&1; then
+  if ! dpkg -s libboost-all-dev nlohmann-json3-dev cmake ninja-build g++ git python3-pil >/dev/null 2>&1; then
     echo ">> Instalando dependências (precisa de sudo)"
     SUDO=""; [ "$(id -u)" -ne 0 ] && SUDO=sudo
     $SUDO apt-get update -q
-    $SUDO apt-get install -y -q cmake ninja-build g++ git python3 libboost-all-dev nlohmann-json3-dev
+    $SUDO apt-get install -y -q cmake ninja-build g++ git python3 python3-pil libboost-all-dev nlohmann-json3-dev
   fi
 else
   echo ">> Sem apt-get: instale cmake, ninja, g++ (C++20), boost e nlohmann-json manualmente."

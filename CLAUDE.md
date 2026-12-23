@@ -27,6 +27,14 @@ cd vendor/alpharune && RIFTBOUND_ROOT=. ./build/riftbound --deck1 decks/fiora.tx
 ```
 Jogar contra o bot no navegador: troque um dos agentes por `human` e abra http://127.0.0.1:8080.
 
+Ver as jogadas de partidas (replay em HTML com as imagens das cartas dentro do arquivo):
+```bash
+python3 replay.py --decks reksai_gio sivir --jogos 3          # 3 com cada deck começando -> replays/<data>/
+python3 replay.py --decks reksai_gio sivir --seed 1234        # a mesma semente repete a mesma partida
+```
+O `torneio.py` não grava replays (só o placar). As imagens vêm de cmsassets.rgpub.io (servidor da Riot)
+e ficam em cache em `vendor/imagens/`.
+
 ## Regras para o Claude
 - **Sempre trocar os lados.** Cada confronto joga o mesmo número de partidas com cada deck começando
   (o `torneio.py` já faz isso). Nunca tire conclusão de partidas só com um lado começando.
@@ -39,6 +47,7 @@ Jogar contra o bot no navegador: troque um dos agentes por `human` e abra http:/
   (seções `Legend:`, `Champion:`, `MainDeck:`, `Runes:`, `Battlefields:`, linhas `N Nome da Carta`).
   Copie um arquivo de `vendor/alpharune/decks/` como modelo. Se uma carta não for reconhecida, a engine avisa.
 - **Resultados:** commite `resultados/<nome>/` (são pequenos) para manter histórico.
+  Não commite `replays/` nem `vendor/imagens/`: são pesados e a arte das cartas é da Riot (o repo é público).
 - **Limitações da engine:** algumas cartas ainda são incompletas (`python3 vendor/alpharune/scripts/card_coverage.py`
   lista quais). Se um deck depender delas, avise que o resultado pode estar distorcido.
 - Para atualizar a engine: mude `ALPHARUNE_COMMIT`, rode `./setup.sh` e um torneio pequeno para conferir.
