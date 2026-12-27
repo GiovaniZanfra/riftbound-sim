@@ -1,0 +1,94 @@
+--- a/src/agents/mcts_agent.cpp
++++ b/src/agents/mcts_agent.cpp
+@@ -51,0 +52,55 @@
++inline double labParam(const char* name, double dflt) {
++    const char* v = std::getenv(name);
++    return v && *v ? std::atof(v) : dflt;
++}
++inline bool labV2Seat(PlayerId p) {
++    static const std::string seats = [] { const char* v = std::getenv("RB_V2"); return std::string(v ? v : ""); }();
++    return seats.find(p == PlayerId::Player1 ? '1' : '2') != std::string::npos;
++}
++inline bool labSmartSeat(PlayerId p) {
++    static const std::string seats = [] { const char* v = std::getenv("RB_SMART"); return std::string(v ? v : ""); }();
++    return seats.find(p == PlayerId::Player1 ? '1' : '2') != std::string::npos;
++}
++/// Lab: board-aware value of a settled position, from P1's perspective.
++inline double labValue(const GameState& s) {
++    static const double wm = labParam("RB_WM", 0.012), wu = labParam("RB_WU", 0.02),
++                        wh = labParam("RB_WH", 0.025), wr = labParam("RB_WR", 0.010),
++                        wb = labParam("RB_WB", 0.05);
++    const auto& p1 = s.player(PlayerId::Player1);
++    const auto& p2 = s.player(PlayerId::Player2);
++    double val = static_cast<double>(p1.score - p2.score) / std::max(1, s.mode.victory_score);
++    for (const auto& [id, o] : s.objects.onBoard()) {
++        if (o.controller == PlayerId::None) continue;
++        const double sign = o.controller == PlayerId::Player1 ? 1.0 : -1.0;
++        if (o.isUnit()) val += sign * (wu + wm * std::max(0, o.current_might - o.temp_might_bonus));
++        else if (o.isGear()) val += sign * wu;
++        else if (o.isRune()) val += sign * wr;
++    }
++    val += wh * (static_cast<double>(p1.hand.size()) - static_cast<double>(p2.hand.size()));
++    for (const auto& bf : s.battlefields)
++        if (bf.controller.has_value() && *bf.controller != PlayerId::None)
++            val += *bf.controller == PlayerId::Player1 ? wb : -wb;
++    return std::max(-0.98, std::min(0.98, 0.6 * val));   // never saturates before the game is decided
++}
++/// Lab: play passes / forced picks until the position is settled (a main-phase
++/// decision), so that a leaf shows what a spell or a combat did.
++/// Every leaf inside the root's turn is played on to the next player's first
++/// main-phase decision (an EndTurn), so that "end the turn" is compared with
++/// "waste a card first" at the same point of the game.
++inline void labSettle(openspiel::RiftboundState& st, std::mt19937_64& rng, int root_turn) {
++    static const int cap = static_cast<int>(labParam("RB_SETTLE", 80));
++    for (int k = 0; k < cap && !st.IsTerminal(); ++k) {
++        const std::vector<Intent> in = st.legalIntents();
++        int pass = -1; bool main = false;
++        for (size_t i = 0; i < in.size(); ++i) {
++            if (in[i].type == IntentType::EndTurn) { main = true; pass = static_cast<int>(i); break; }
++            if (in[i].type == IntentType::PassPriority || in[i].type == IntentType::PassFocus) pass = static_cast<int>(i);
++        }
++        if (in.empty() || (main && st.engineState().turn.turn_number > root_turn)) return;
++        if (in.front().type == IntentType::MulliganDecision) return;
++        if (pass < 0) pass = static_cast<int>(rng() % in.size());
++        const std::vector<int> ids = openspiel::actionIds(in, st.engineState());
++        st.ApplyAction(ids[pass]);
++    }
++}
++
+@@ -492,0 +548,7 @@
++    void setSmart(bool on, bool v2) {
++        v2_ = v2;
++        if (on == smart_) return;
++        smart_ = on;
++        static const double c = labParam("RB_C", 0.2);
++        if (on) uct_c_ = c;
++    }
+@@ -556,0 +619 @@
++        root_turn_ = world.engineState().turn.turn_number;
+@@ -607,0 +671,11 @@
++        if (smart_ && v2_) {   // which rune pays is not worth tree depth
++            auto& rb = static_cast<openspiel::RiftboundState&>(state);
++            while (!rb.IsTerminal()) {
++                const std::vector<Intent> in = rb.legalIntents();
++                const PromptKind pk = rb.decisionPrompt().kind;
++                const bool rune = pk == PromptKind::RuneForEnergy || pk == PromptKind::RuneForPower;
++                if (in.empty() || !(rune || in.size() == 1)) break;
++                const std::vector<int> ids = openspiel::actionIds(in, rb.engineState());
++                rb.ApplyAction(ids[rng_() % ids.size()]);
++            }
++        }
+@@ -616,0 +691,7 @@
++            if (smart_) {
++                auto& rb = static_cast<openspiel::RiftboundState&>(state);
++                labSettle(rb, rng_, root_turn_);
++                if (rb.IsTerminal()) return rb.Returns();
++                const double v = labValue(rb.engineState());
++                return {v, -v};
++            }
+@@ -673,0 +755,3 @@
++    bool smart_ = false;
++    int root_turn_ = 0;
++    bool v2_ = false;
+@@ -789,0 +874 @@
++    impl_->search->setSmart(labSmartSeat(observer), labV2Seat(observer));

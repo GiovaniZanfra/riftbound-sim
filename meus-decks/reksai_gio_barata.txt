@@ -1,0 +1,32 @@
+# Rek'Sai do Gio, versão barata (12 trocas, só comuns e incomuns).
+# Testada em resultados/2026-12-27-reksai-melhorias/.
+# Sai: 3 Void Rush, 2 Hextech Ray, 3 Piercing Light, 2 Escaped Grayback, 2 Mischievous Marai
+# Entra: 3 Sandshifter, 3 Captain Farron, 3 Bandle Soldier, 3 Towering Pairofant
+
+Legend:
+1 Rek'Sai, Void Burrower
+Champion:
+1 Rek'Sai, Breacher
+MainDeck:
+3 Bandle Soldier
+3 Blood Rush
+3 Captain Farron
+3 Carrion Dredger
+3 Cleave
+2 Cull the Weak
+2 Faithful Manufactor
+3 Honest Broker
+3 Inferna
+3 Noxian Emissary
+3 Noxus Hopeful
+3 Sandshifter
+1 Shadow Fiend
+3 Towering Pairofant
+1 Undertitan
+Battlefields:
+1 Rockfall Path
+1 Void Gate
+1 Forbidding Waste
+Runes:
+7 Fury Rune
+5 Order Rune
