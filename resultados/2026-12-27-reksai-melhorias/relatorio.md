@@ -18,6 +18,17 @@ contra os 41 decks prontos da engine, metade em cada lado.
 Entre as versões novas: `barata` ganha da `pequena` por +10,5 pontos (p = 0,00001). `media` x `barata` (+3,4 pontos, p = 0,20)
 e `completa` x `media` (+2,0 pontos, p = 0,34) **não** são diferenças significativas.
 
+### O ganho se mantém com o bot pensando mais?
+
+Sim. Mais 738 partidas em sementes novas, `ismcts:sims=150` com o bot corrigido, 246 por versão
+(`partidas_sims150.csv`). O mesmo teste, com Holm para as 2 comparações com o deck atual.
+
+| Versão | Vitórias | % (IC 95%) | Diferença para o atual (IC 95%) | p corrigido (Holm) |
+|---|---|---|---|---|
+| atual | 115/246 | 46,7% (40,6 a 53,0) | | |
+| pequena | 143/246 | 58,1% (51,9 a 64,1) | +11,4 pontos (+3,1 a +19,7) | 0,0067 |
+| barata | 165/246 | 67,1% (61,0 a 72,6) | +20,3 pontos (+12,0 a +28,6) | 0,000004 |
+
 ### As versões
 
 | Versão | Sai | Entra |
