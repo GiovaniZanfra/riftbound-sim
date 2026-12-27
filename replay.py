@@ -8,7 +8,7 @@ HTML, então o replay abre em qualquer lugar, até sem internet.
 
 Exemplos:
   python3 replay.py --decks reksai_gio sivir --jogos 3
-      3 partidas com cada deck começando, em replays/<data>/
+      3 partidas com cada deck de cada lado (P1/P2), em replays/<data>/
   python3 replay.py --decks reksai_gio sivir --seed 1234 --jogos 1
       repete exatamente as partidas das sementes 1234 e 1235
   python3 replay.py --embutir replays/antigo/replay.html
@@ -141,7 +141,7 @@ def main():
     pasta.mkdir(parents=True, exist_ok=True)
     seed = args.seed if args.seed is not None else random.randint(1, 10**9)
     partidas = []
-    for i in range(args.jogos):  # alterna quem começa
+    for i in range(args.jogos):  # alterna o lado (P1/P2); quem começa a engine sorteia
         partidas += [(a, b), (b, a)]
     linhas = []
     print(f"{a.stem} x {b.stem}: {len(partidas)} partidas, agente {args.agente}, sementes {seed}..{seed + len(partidas) - 1}")
@@ -149,12 +149,12 @@ def main():
         s = seed + n
         r = jogar_uma(d1, d2, args.agente, s, pasta / f"{n + 1:02d}_{d1.stem}_x_{d2.stem}_seed{s}.html")
         linhas.append(r)
-        print(f"  [{n + 1}/{len(partidas)}] {d1.stem} começa x {d2.stem}: venceu {r['vencedor']}"
+        print(f"  [{n + 1}/{len(partidas)}] {d1.stem} (P1) x {d2.stem} (P2): venceu {r['vencedor']}"
               f" em {r['turnos']} turnos (imagens {r['imagens']})", flush=True)
 
     with (pasta / "indice.md").open("w", encoding="utf-8") as f:
         f.write(f"# Replays {a.stem} x {b.stem}\n\nAgente: `{args.agente}` · {args.jogos} partida(s) por lado\n\n")
-        f.write("| # | Começa | Contra | Vencedor | Turnos | Semente | Arquivo |\n|---|---|---|---|---|---|---|\n")
+        f.write("| # | P1 | P2 | Vencedor | Turnos | Semente | Arquivo |\n|---|---|---|---|---|---|---|\n")
         for n, r in enumerate(linhas, 1):
             f.write(f"| {n} | {r['p1']} | {r['p2']} | {r['vencedor']} | {r['turnos']} | {r['seed']} | {r['arquivo']} |\n")
     print(f"\nReplays em {pasta.relative_to(RAIZ)}/ (índice em indice.md)")
